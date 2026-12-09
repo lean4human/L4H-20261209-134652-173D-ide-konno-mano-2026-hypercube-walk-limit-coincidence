@@ -9,5 +9,35 @@
   "harness_revision": "3c7feca4c5b3db77c2eb837228d8c3240ce17095",
   "repository": "lean4human/L4H-20261209-134652-173D-ide-konno-mano-2026-hypercube-walk-limit-coincidence",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Ide, Konno, and Mano ask for a necessary and sufficient condition for the coincidence of the scaling limits of symmetric quantum walks on hypercubes. For shell weights $w_d(h)$ satisfying the assumptions, the increment law is $p_d(y)=w_d(|y|)/\\binom d{|y|}$. Both walks start at the origin. The continuous-time walk uses $\\exp(-it(I-P_d))$ for the convolution matrix $P_d$. The discrete-time walk starts in coin state $s_y=\\sqrt{p_d(y)}$ and uses the reflection $2ss^*-I$ followed by the shift $(y,x)\\mapsto(y,x\\oplus y)$. At each dimension take the position Cesàro limits and push the two laws forward by $x\\mapsto |x|/d$ to obtain $\\nu_{C,d}$ and $\\nu_{D,d}$ on $[0,1]$. The limiting statement is unchanged by extending the family to the finitely many dimensions below the source's range $d\\ge3$.\n\nLet $\\rho_{d,j}=\\sum_{h=0}^d w_d(h)K_h(j)/\\binom dh$ be the eigenvalue on weight-$j$ Walsh characters, where $K_h(j)=\\sum_{q=0}^h(-1)^q\\binom jq\\binom{d-j}{h-q}$. For $0\\le k\\le d$ put $u=i+j$ and $v=i+k-j$ and define\n$$\n\\begin{aligned}\n\\Delta_{d,k}&=2^{-d}\\sum_{i=0}^{d-k}\\sum_{j=0}^k\n  \\binom{d-k}i\\binom kj\\, g_{d,k}(u,v),\\\\\ng_{d,k}(u,v)&=\\begin{cases}\n\\dfrac{1-\\rho_{d,k}}{2(1-\\rho_{d,u}^2)},&\n\\rho_{d,u}=\\rho_{d,v},\\quad |\\rho_{d,u}|<1,\\\\\n0,&\\text{otherwise}.\n\\end{cases}\n\\end{aligned}\n$$\n\nProve that for every probability measure $\\pi$ on $[0,1]$, if at least one of $\\nu_{C,d}$ and $\\nu_{D,d}$ converges weakly to $\\pi$, both converge weakly to $\\pi$ if and only if $\\Delta_{d,k}\\to0$ for each fixed positive integer $k$.",
+          "title": "Coincidence of scaling limits for symmetric quantum walks on hypercubes",
+          "value": "The paper's three examples include both agreement and disagreement. A criterion for arbitrary symmetric shell weights determines when a weak limit of one walk also describes the other."
+        },
+        "zh": {
+          "statement": "Ide、Konno 和 Mano 问，在什么充要条件下，超立方体上的对称量子游走具有相同的缩放极限。对满足假设的壳层权重 $w_d(h)$，增量分布为 $p_d(y)=w_d(|y|)/\\binom d{|y|}$。两个游走均从原点出发。连续时间游走由 $\\exp(-it(I-P_d))$ 演化，其中 $P_d$ 是卷积矩阵。离散时间游走的初始硬币态为 $s_y=\\sqrt{p_d(y)}$，每步先施加反射 $2ss^*-I$，再作移位 $(y,x)\\mapsto(y,x\\oplus y)$。在每个维数上先取位置分布的切萨罗极限，再通过 $x\\mapsto |x|/d$ 将两种分布推前到 $[0,1]$，分别得到 $\\nu_{C,d}$ 和 $\\nu_{D,d}$。将这一族游走延拓到论文范围 $d\\ge3$ 以下的有限个维数，不影响极限结论。\n\n令 $\\rho_{d,j}=\\sum_{h=0}^d w_d(h)K_h(j)/\\binom dh$ 为权重为 $j$ 的沃尔什特征标所对应的特征值，其中 $K_h(j)=\\sum_{q=0}^h(-1)^q\\binom jq\\binom{d-j}{h-q}$。对于 $0\\le k\\le d$，置 $u=i+j$、$v=i+k-j$，并定义\n$$\n\\begin{aligned}\n\\Delta_{d,k}&=2^{-d}\\sum_{i=0}^{d-k}\\sum_{j=0}^k\n  \\binom{d-k}i\\binom kj\\, g_{d,k}(u,v),\\\\\ng_{d,k}(u,v)&=\\begin{cases}\n\\dfrac{1-\\rho_{d,k}}{2(1-\\rho_{d,u}^2)},&\n\\rho_{d,u}=\\rho_{d,v},\\quad |\\rho_{d,u}|<1,\\\\\n0,&\\text{其他情形}.\n\\end{cases}\n\\end{aligned}\n$$\n\n证明对 $[0,1]$ 上的每个概率测度 $\\pi$，若 $\\nu_{C,d}$ 和 $\\nu_{D,d}$ 中至少一个弱收敛到 $\\pi$，则二者均弱收敛到 $\\pi$ 的充要条件是每个固定正整数 $k$ 都满足 $\\Delta_{d,k}\\to0$。",
+          "title": "超立方体上对称量子游走缩放极限的一致性",
+          "value": "论文的三个例子涵盖了极限相同和极限不同的情形。对任意对称壳层权重给出判据，可确定一个游走的弱极限何时也是另一个游走的弱极限。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Yusuke Ide",
+          "Norio Konno",
+          "Shuhei Mano"
+        ],
+        "locator": "arXiv:2611.31635v1, §5 Discussion, printed p. 14, final paragraph before Acknowledgements",
+        "path": "README.md",
+        "prior_credit": "Yusuke Ide, Norio Konno, and Shuhei Mano posed the coincidence question in §5 of arXiv:2611.31635v1.",
+        "revision": "36cd03b12409d6925031270717d2cc7491e0dfed",
+        "sha256": "dd95e421d1d9e5308e6bee615122c7bcfabe8153c75a86e5f4bdbe85068040dd"
+      },
+      "state": "preparing",
+      "target_digest": "e001729ebeac90371835c3aff0f62f95e78fe14512fae7d5501977f025bcbae6"
+    }
+  }
 }
