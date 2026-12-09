@@ -1,0 +1,107 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Fix a family of nonnegative shell weights $w_d(h)$ for $0\\le h\\le d$ with $\\sum_{h=0}^d w_d(h)=1$.",
+      "id": "shell-weight-family",
+      "lean_fragment": "  ∀ (w : ℕ → ℕ → ℝ)\n    (_hw : ∀ d h, h ≤ d → 0 ≤ w d h)\n    (_ht : ∀ d, (Finset.range (d + 1)).sum (w d) = 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $\\rho_{d,j}=\\sum_{h=0}^d w_d(h)K_h(j)/\\binom dh$ be the eigenvalue on weight-$j$ Walsh characters, where $K_h(j)=\\sum_{q=0}^h(-1)^q\\binom jq\\binom{d-j}{h-q}$.",
+      "id": "walsh-eigenvalues",
+      "lean_fragment": "noncomputable def hypercubeWalkKrawtchouk (d h j : ℕ) : ℝ :=\n  (Finset.range (h + 1)).sum fun q =>\n    (-1 : ℝ) ^ q * (Nat.choose j q : ℝ) * (Nat.choose (d - j) (h - q) : ℝ)\n\nnoncomputable def hypercubeWalkRho (d : ℕ) (w : ℕ → ℝ) (j : ℕ) : ℝ :=\n  (Finset.range (d + 1)).sum fun h =>\n    w h * hypercubeWalkKrawtchouk d h j / (Nat.choose d h : ℝ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Both walks start at the origin. The continuous-time walk uses $\\exp(-it(I-P_d))$ for the convolution matrix $P_d$. The discrete-time walk starts in coin state $s_y=\\sqrt{p_d(y)}$ and uses the reflection $2ss^*-I$ followed by the shift $(y,x)\\mapsto(y,x\\oplus y)$.",
+      "id": "cesaro-walsh-coefficients",
+      "lean_fragment": "noncomputable def hypercubeWalkPairAverage (d k : ℕ) (g : ℕ → ℕ → ℝ) : ℝ :=\n  ((2 : ℝ) ^ d)⁻¹ *\n    ((Finset.range (d - k + 1)).sum fun i =>\n      (Finset.range (k + 1)).sum fun j =>\n        (Nat.choose (d - k) i : ℝ) * (Nat.choose k j : ℝ) * g (i + j) (i + k - j))\n\nnoncomputable def hypercubeWalkContinuousKernel (ρ : ℕ → ℝ) (u v : ℕ) : ℝ := by\n  classical\n  exact if ρ u = ρ v then 1 else 0\n\nnoncomputable def hypercubeWalkDiscreteKernel (ρ : ℕ → ℝ) (k u v : ℕ) : ℝ := by\n  classical\n  exact if ρ u = ρ v then\n    if |ρ u| < 1 then (1 + (ρ k - ρ u * ρ v) / (1 - ρ u ^ 2)) / 2 else 1\n  else 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "At each dimension take the position Cesàro limits and push the two laws forward by $x\\mapsto |x|/d$ to obtain $\\nu_{C,d}$ and $\\nu_{D,d}$ on $[0,1]$. The limiting statement is unchanged by extending the family to the finitely many dimensions below the source's range $d\\ge3$.",
+      "id": "radial-weak-convergence",
+      "lean_fragment": "noncomputable def hypercubeWalkRadius (d h : ℕ) : Set.Icc (0 : ℝ) 1 :=\n  ⟨min ((h : ℝ) / (d : ℝ)) 1,\n    ⟨le_min (div_nonneg (by positivity) (by positivity)) zero_le_one,\n      min_le_right _ _⟩⟩\n\nnoncomputable def hypercubeWalkRadialIntegral (d : ℕ) (coeff : ℕ → ℝ)\n    (f : BoundedContinuousFunction (Set.Icc (0 : ℝ) 1) ℝ) : ℝ :=\n  ((2 : ℝ) ^ d)⁻¹ *\n    ((Finset.range (d + 1)).sum fun h =>\n      (Nat.choose d h : ℝ) * f (hypercubeWalkRadius d h) *\n        ((Finset.range (d + 1)).sum fun k => coeff k * hypercubeWalkKrawtchouk d k h))\n\ndef hypercubeWalkRadialConverges (coeff : ℕ → ℕ → ℝ)\n    (π : MeasureTheory.ProbabilityMeasure (Set.Icc (0 : ℝ) 1)) : Prop :=\n  ∀ f : BoundedContinuousFunction (Set.Icc (0 : ℝ) 1) ℝ,\n    Filter.Tendsto (fun d => hypercubeWalkRadialIntegral d (coeff d) f) Filter.atTop\n      (nhds (MeasureTheory.integral\n        (π : MeasureTheory.Measure (Set.Icc (0 : ℝ) 1)) (fun x => f x)))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For $0\\le k\\le d$ put $u=i+j$ and $v=i+k-j$ and define\n$$\n\\begin{aligned}\n\\Delta_{d,k}&=2^{-d}\\sum_{i=0}^{d-k}\\sum_{j=0}^k\n  \\binom{d-k}i\\binom kj\\, g_{d,k}(u,v),\\\\\ng_{d,k}(u,v)&=\\begin{cases}\n\\dfrac{1-\\rho_{d,k}}{2(1-\\rho_{d,u}^2)},&\n\\rho_{d,u}=\\rho_{d,v},\\quad |\\rho_{d,u}|<1,\\\\\n0,&\\text{otherwise}.\n\\end{cases}\n\\end{aligned}",
+      "id": "walsh-gap-formula",
+      "lean_fragment": "noncomputable def hypercubeWalkDelta (d : ℕ) (ρ : ℕ → ℝ) (k : ℕ) : ℝ := by\n  classical\n  exact hypercubeWalkPairAverage d k fun u v =>\n    if ρ u = ρ v ∧ |ρ u| < 1 then (1 - ρ k) / (2 * (1 - ρ u ^ 2)) else 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove that for every probability measure $\\pi$ on $[0,1]$, if at least one of $\\nu_{C,d}$ and $\\nu_{D,d}$ converges weakly to $\\pi$, both converge weakly to $\\pi$ if and only if $\\Delta_{d,k}\\to0$ for each fixed positive integer $k$.",
+      "id": "conditional-coincidence-criterion",
+      "lean_fragment": "    (π : MeasureTheory.ProbabilityMeasure (Set.Icc (0 : ℝ) 1)),\n    let continuousLimit := hypercubeWalkRadialConverges\n      (fun d k => hypercubeWalkPairAverage d k\n        (hypercubeWalkContinuousKernel (hypercubeWalkRho d (w d)))) π\n    let discreteLimit := hypercubeWalkRadialConverges\n      (fun d k => hypercubeWalkPairAverage d k\n        (hypercubeWalkDiscreteKernel (hypercubeWalkRho d (w d)) k)) π\n    (continuousLimit ∨ discreteLimit) →\n      ((continuousLimit ∧ discreteLimit) ↔\n        ∀ k : ℕ, 0 < k →\n          Filter.Tendsto (fun d => hypercubeWalkDelta d (hypercubeWalkRho d (w d)) k)\n            Filter.atTop (nhds 0))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-36cd03b12409d6925031270717d2cc7491e0dfed",
+  "reading": {
+    "en": {
+      "contribution": "For arbitrary distance-invariant shell weights, the frozen proposition gives a test for coincidence when either radial law already has a weak limit. Each fixed positive Walsh order supplies one scalar convergence condition.",
+      "credit": "Yusuke Ide, Norio Konno, and Shuhei Mano posed the question in §5 of arXiv:2611.31635v1. TrureTuring issue #34418 preregistered the conditional Δ formulation, and HypercubeWalsh.common_shell_weakLimit_iff_gap proves the corresponding measure-level criterion.",
+      "motivation": "The simple walk has a common arcsine limit although its spectral gap closes. The binomially weighted and independent walks have different limits despite persistent gaps.",
+      "statement": "Ide, Konno, and Mano ask for a necessary and sufficient condition for the coincidence of the scaling limits of symmetric quantum walks on hypercubes. For shell weights $w_d(h)$ satisfying the assumptions, the increment law is $p_d(y)=w_d(|y|)/\\binom d{|y|}$. Both walks start at the origin. The continuous-time walk uses $\\exp(-it(I-P_d))$ for the convolution matrix $P_d$. The discrete-time walk starts in coin state $s_y=\\sqrt{p_d(y)}$ and uses the reflection $2ss^*-I$ followed by the shift $(y,x)\\mapsto(y,x\\oplus y)$. At each dimension take the position Cesàro limits and push the two laws forward by $x\\mapsto |x|/d$ to obtain $\\nu_{C,d}$ and $\\nu_{D,d}$ on $[0,1]$. The limiting statement is unchanged by extending the family to the finitely many dimensions below the source's range $d\\ge3$.\n\nLet $\\rho_{d,j}=\\sum_{h=0}^d w_d(h)K_h(j)/\\binom dh$ be the eigenvalue on weight-$j$ Walsh characters, where $K_h(j)=\\sum_{q=0}^h(-1)^q\\binom jq\\binom{d-j}{h-q}$. For $0\\le k\\le d$ put $u=i+j$ and $v=i+k-j$ and define\n$$\n\\begin{aligned}\n\\Delta_{d,k}&=2^{-d}\\sum_{i=0}^{d-k}\\sum_{j=0}^k\n  \\binom{d-k}i\\binom kj\\, g_{d,k}(u,v),\\\\\ng_{d,k}(u,v)&=\\begin{cases}\n\\dfrac{1-\\rho_{d,k}}{2(1-\\rho_{d,u}^2)},&\n\\rho_{d,u}=\\rho_{d,v},\\quad |\\rho_{d,u}|<1,\\\\\n0,&\\text{otherwise}.\n\\end{cases}\n\\end{aligned}\n$$\n\nProve that for every probability measure $\\pi$ on $[0,1]$, if at least one of $\\nu_{C,d}$ and $\\nu_{D,d}$ converges weakly to $\\pi$, both converge weakly to $\\pi$ if and only if $\\Delta_{d,k}\\to0$ for each fixed positive integer $k$.",
+      "title": "Coincidence of scaling limits for symmetric quantum walks on hypercubes"
+    },
+    "zh": {
+      "contribution": "对任意满足条件的距离不变壳层权重，若至少一个径向分布已有弱极限，冻结命题用每个固定正阶的沃尔什系数差是否趋于零判定两个极限是否相同。",
+      "credit": "Yusuke Ide、Norio Konno 和 Shuhei Mano 在 arXiv:2611.31635v1 第 5 节提出原问。TrureTuring 议题 #34418 预登记了条件式 Δ 判据，HypercubeWalsh.common_shell_weakLimit_iff_gap 给出相应的测度表述。",
+      "motivation": "简单随机游走的谱隙趋于零，两个缩放极限仍为同一个反正弦分布。二项加权游走和独立游走的谱隙保持为正，两个缩放极限却不同。",
+      "statement": "Ide、Konno 和 Mano 问，在什么充要条件下，超立方体上的对称量子游走具有相同的缩放极限。对满足假设的壳层权重 $w_d(h)$，增量分布为 $p_d(y)=w_d(|y|)/\\binom d{|y|}$。两个游走均从原点出发。连续时间游走由 $\\exp(-it(I-P_d))$ 演化，其中 $P_d$ 是卷积矩阵。离散时间游走的初始硬币态为 $s_y=\\sqrt{p_d(y)}$，每步先施加反射 $2ss^*-I$，再作移位 $(y,x)\\mapsto(y,x\\oplus y)$。在每个维数上先取位置分布的切萨罗极限，再通过 $x\\mapsto |x|/d$ 将两种分布推前到 $[0,1]$，分别得到 $\\nu_{C,d}$ 和 $\\nu_{D,d}$。将这一族游走延拓到论文范围 $d\\ge3$ 以下的有限个维数，不影响极限结论。\n\n令 $\\rho_{d,j}=\\sum_{h=0}^d w_d(h)K_h(j)/\\binom dh$ 为权重为 $j$ 的沃尔什特征标所对应的特征值，其中 $K_h(j)=\\sum_{q=0}^h(-1)^q\\binom jq\\binom{d-j}{h-q}$。对于 $0\\le k\\le d$，置 $u=i+j$、$v=i+k-j$，并定义\n$$\n\\begin{aligned}\n\\Delta_{d,k}&=2^{-d}\\sum_{i=0}^{d-k}\\sum_{j=0}^k\n  \\binom{d-k}i\\binom kj\\, g_{d,k}(u,v),\\\\\ng_{d,k}(u,v)&=\\begin{cases}\n\\dfrac{1-\\rho_{d,k}}{2(1-\\rho_{d,u}^2)},&\n\\rho_{d,u}=\\rho_{d,v},\\quad |\\rho_{d,u}|<1,\\\\\n0,&\\text{其他情形}.\n\\end{cases}\n\\end{aligned}\n$$\n\n证明对 $[0,1]$ 上的每个概率测度 $\\pi$，若 $\\nu_{C,d}$ 和 $\\nu_{D,d}$ 中至少一个弱收敛到 $\\pi$，则二者均弱收敛到 $\\pi$ 的充要条件是每个固定正整数 $k$ 都满足 $\\Delta_{d,k}\\to0$。",
+      "title": "超立方体上对称量子游走缩放极限的一致性"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-134652-173D-ide-konno-mano-2026-hypercube-walk-limit-coincidence",
+  "review_scope": {
+    "boundary_cases": "The source starts at d ≥ 3. Finite prefixes and dimensions d < k do not affect atTop limits for fixed k. The weight-zero gap is zero and equal endpoint eigenvalues produce zero gap without evaluating a zero denominator.",
+    "correspondence": {
+      "conclusion": "Under that premise both radial laws converge to π exactly when Δ tends to zero with dimension at every fixed positive Walsh order.",
+      "correspondence": "The Walsh pair kernels express the Cesàro averages for the paper's origin start and Szegedy coin. Walsh inversion recovers the two position laws, and grouping by Hamming distance gives their integrals against the tests in Lean.",
+      "definitions": "Section 2 supplies the binary Krawtchouk transform of the normalized shell weights. The frozen target expresses the position Cesàro limits through Walsh pair kernels and their radial pushforwards through finite test integrals.",
+      "hypotheses": "The family has nonnegative weights summing to one in every dimension. The frozen specification, following issue #34418, assumes that either walk's radial law converges weakly to the specified probability measure π.",
+      "reviewer": "site-review-l1YR76Y-j1Tw5zwPaVjFFoKNBGgocgVY1iH0gu3dc_4",
+      "scope": "The source asks about coincidence in general. This registration covers all admissible symmetric shell families given a weak limit of either walk, as specified in issue #34418. The related joint-existence theorem also requires convergence of the fixed-order collision averages.",
+      "source_statement": "The last paragraph of §5, printed page 14, asks for a necessary and sufficient condition for coincidence of the scaling limits. Section 1 and §§2–4 specify the family, laws and order of limits."
+    },
+    "dependencies": "The source models appear in §§2.1–2.2, §3 and §4.2. The general Walsh criterion is documented in issue #34418 and the fixed TrureTuring Criterion.lean. The frozen target imports Mathlib for the finite sums, measure integrals, and limits.",
+    "domains": "The two walks live on the binary d-cube, with real weights indexed by shells 0 through d. The candidate limit is a probability measure on [0,1], and the Walsh orders in the limiting criterion are fixed positive natural numbers.",
+    "nonvacuity": "Zero increments give a common point mass at zero. The paper's simple and independent examples supply coincidence and disagreement, respectively, with weak limits present.",
+    "preparer": "site-publication-36cd03b12409d6925031270717d2cc7491e0dfed",
+    "reviewer": "site-review-l1YR76Y-j1Tw5zwPaVjFFoKNBGgocgVY1iH0gu3dc_4",
+    "source_sha256": "dd95e421d1d9e5308e6bee615122c7bcfabe8153c75a86e5f4bdbe85068040dd",
+    "target_digest": "e001729ebeac90371835c3aff0f62f95e78fe14512fae7d5501977f025bcbae6"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Yusuke Ide",
+      "Norio Konno",
+      "Shuhei Mano"
+    ],
+    "locator": "arXiv:2611.31635v1, §5 Discussion, printed p. 14, final paragraph before Acknowledgements",
+    "path": "README.md",
+    "prior_credit": "Yusuke Ide, Norio Konno, and Shuhei Mano posed the coincidence question in §5 of arXiv:2611.31635v1.",
+    "revision": "36cd03b12409d6925031270717d2cc7491e0dfed",
+    "sha256": "dd95e421d1d9e5308e6bee615122c7bcfabe8153c75a86e5f4bdbe85068040dd"
+  },
+  "source_digest": "dd95e421d1d9e5308e6bee615122c7bcfabe8153c75a86e5f4bdbe85068040dd",
+  "sources": {
+    "README.md": {
+      "sha256": "dd95e421d1d9e5308e6bee615122c7bcfabe8153c75a86e5f4bdbe85068040dd"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nnoncomputable def hypercubeWalkKrawtchouk (d h j : ℕ) : ℝ :=\n  (Finset.range (h + 1)).sum fun q =>\n    (-1 : ℝ) ^ q * (Nat.choose j q : ℝ) * (Nat.choose (d - j) (h - q) : ℝ)\n\nnoncomputable def hypercubeWalkRho (d : ℕ) (w : ℕ → ℝ) (j : ℕ) : ℝ :=\n  (Finset.range (d + 1)).sum fun h =>\n    w h * hypercubeWalkKrawtchouk d h j / (Nat.choose d h : ℝ)\n\nnoncomputable def hypercubeWalkPairAverage (d k : ℕ) (g : ℕ → ℕ → ℝ) : ℝ :=\n  ((2 : ℝ) ^ d)⁻¹ *\n    ((Finset.range (d - k + 1)).sum fun i =>\n      (Finset.range (k + 1)).sum fun j =>\n        (Nat.choose (d - k) i : ℝ) * (Nat.choose k j : ℝ) * g (i + j) (i + k - j))\n\nnoncomputable def hypercubeWalkContinuousKernel (ρ : ℕ → ℝ) (u v : ℕ) : ℝ := by\n  classical\n  exact if ρ u = ρ v then 1 else 0\n\nnoncomputable def hypercubeWalkDiscreteKernel (ρ : ℕ → ℝ) (k u v : ℕ) : ℝ := by\n  classical\n  exact if ρ u = ρ v then\n    if |ρ u| < 1 then (1 + (ρ k - ρ u * ρ v) / (1 - ρ u ^ 2)) / 2 else 1\n  else 0\n\nnoncomputable def hypercubeWalkDelta (d : ℕ) (ρ : ℕ → ℝ) (k : ℕ) : ℝ := by\n  classical\n  exact hypercubeWalkPairAverage d k fun u v =>\n    if ρ u = ρ v ∧ |ρ u| < 1 then (1 - ρ k) / (2 * (1 - ρ u ^ 2)) else 0\n\nnoncomputable def hypercubeWalkRadius (d h : ℕ) : Set.Icc (0 : ℝ) 1 :=\n  ⟨min ((h : ℝ) / (d : ℝ)) 1,\n    ⟨le_min (div_nonneg (by positivity) (by positivity)) zero_le_one,\n      min_le_right _ _⟩⟩\n\nnoncomputable def hypercubeWalkRadialIntegral (d : ℕ) (coeff : ℕ → ℝ)\n    (f : BoundedContinuousFunction (Set.Icc (0 : ℝ) 1) ℝ) : ℝ :=\n  ((2 : ℝ) ^ d)⁻¹ *\n    ((Finset.range (d + 1)).sum fun h =>\n      (Nat.choose d h : ℝ) * f (hypercubeWalkRadius d h) *\n        ((Finset.range (d + 1)).sum fun k => coeff k * hypercubeWalkKrawtchouk d k h))\n\ndef hypercubeWalkRadialConverges (coeff : ℕ → ℕ → ℝ)\n    (π : MeasureTheory.ProbabilityMeasure (Set.Icc (0 : ℝ) 1)) : Prop :=\n  ∀ f : BoundedContinuousFunction (Set.Icc (0 : ℝ) 1) ℝ,\n    Filter.Tendsto (fun d => hypercubeWalkRadialIntegral d (coeff d) f) Filter.atTop\n      (nhds (MeasureTheory.integral\n        (π : MeasureTheory.Measure (Set.Icc (0 : ℝ) 1)) (fun x => f x)))\n\ndef wishpool_target_prop : Prop :=\n  ∀ (w : ℕ → ℕ → ℝ)\n    (_hw : ∀ d h, h ≤ d → 0 ≤ w d h)\n    (_ht : ∀ d, (Finset.range (d + 1)).sum (w d) = 1)\n    (π : MeasureTheory.ProbabilityMeasure (Set.Icc (0 : ℝ) 1)),\n    let continuousLimit := hypercubeWalkRadialConverges\n      (fun d k => hypercubeWalkPairAverage d k\n        (hypercubeWalkContinuousKernel (hypercubeWalkRho d (w d)))) π\n    let discreteLimit := hypercubeWalkRadialConverges\n      (fun d k => hypercubeWalkPairAverage d k\n        (hypercubeWalkDiscreteKernel (hypercubeWalkRho d (w d)) k)) π\n    (continuousLimit ∨ discreteLimit) →\n      ((continuousLimit ∧ discreteLimit) ↔\n        ∀ k : ℕ, 0 < k →\n          Filter.Tendsto (fun d => hypercubeWalkDelta d (hypercubeWalkRho d (w d)) k)\n            Filter.atTop (nhds 0))\n",
+    "state": "preparing",
+    "target_digest": "e001729ebeac90371835c3aff0f62f95e78fe14512fae7d5501977f025bcbae6"
+  },
+  "target_id": "proposition"
+}

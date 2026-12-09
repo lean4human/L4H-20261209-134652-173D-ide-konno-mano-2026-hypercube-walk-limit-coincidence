@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The sum includes the zero shell, so holding at the origin is allowed. Only values on 0 ≤ h ≤ d enter the model, and d = 0 has the single shell of weight one.",
+      "clause": "shell-weight-family",
+      "conclusion": "The two walks use the same distance-invariant increment law. The shell weights may vary freely with the dimension subject to their stated nonnegativity and normalization.",
+      "definitions": "Equation (6) writes the transition matrix as the sum of shell adjacency matrices with coefficient w_d(h) divided by the shell size. Equation (9) gives the corresponding increment law at the origin.",
+      "dependencies": "The shell size is binomial(d,h), which is positive throughout the summation range. The argument depends on distance invariance and stochastic normalization.",
+      "hypotheses": "The Lean nonnegativity guard h ≤ d and the normalized sum over range (d + 1) are exactly the two assumptions for every admissible shell family.",
+      "nonvacuity": "Putting all weight on the zero shell provides an admissible family, and putting it on shell one for positive d gives the simple-walk family.",
+      "quantifiers": "The family w is quantified once over all dimensions and shell indices. Both weight conditions hold separately in every dimension.",
+      "scope_and_credit": "The shell family comes from Ide, Konno, and Mano, §2.2, equations (5), (6), and (9). The preregistered target uses that full family.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Lean's sum starts at zero and ends at h. Terms outside max(0,h+j-d) through min(h,j) vanish by the binomial factors. At j = 0 the eigenvalue equals one by normalization.",
+      "clause": "walsh-eigenvalues",
+      "conclusion": "The finite sum in hypercubeWalkRho computes the eigenvalue of the transition matrix on any Walsh character of weight j, as in the paper's equation (8).",
+      "definitions": "A weight-j Walsh character has negative sign exactly when q of the h chosen positions are among its j marked coordinates and q is odd. The product of binomial counts and the sign are the Krawtchouk summand.",
+      "dependencies": "The normalized Walsh transform uses the Hamming scheme in §2.1, equation (1) and the ensuing binary polynomial, and §2.2, equation (8).",
+      "hypotheses": "The eigenvalue denominator is nonzero because each h is in its shell range. The shell family from the previous clause supplies the normalized weights.",
+      "nonvacuity": "The allowed weights include both repeated and distinct eigenvalues. For instance the identity walk has all eigenvalues equal to one.",
+      "quantifiers": "For each dimension d and character weight j ≤ d the eigenvalue sums over 0 ≤ h ≤ d. The polynomial of order h sums over 0 ≤ q ≤ h.",
+      "scope_and_credit": "The Krawtchouk formula and eigenvalue normalization are from the cited paper. The use of the profile in the general coincidence criterion comes from TrureTuring.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A shared eigenvalue at +1 or −1 contributes one to each walk. Unequal endpoints have alternating relative phase and average to zero. The interior denominator is used only for |r| < 1.",
+      "clause": "cesaro-walsh-coefficients",
+      "conclusion": "The CT time average retains numerical eigencollisions with coefficient one. The DT average at a shared interior eigenvalue r is half of 1 plus (ρ_k-r²)/(1-r²), and both averages give zero for unequal eigenvalues.",
+      "definitions": "For such a pair, i counts active bits outside the k flipped positions and j counts active bits inside them. This gives weights i+j and i+k-j and multiplicity binomial(d-k,i) times binomial(k,j).",
+      "dependencies": "The CT phases are governed by 1−ρ, and the DT active block has phases at ±arccos ρ. The finite Walsh formulas express the time averages of the specific initial state and operators.",
+      "hypotheses": "The continuous evolution starts at the origin with generator I-P. The discrete evolution starts there with coin amplitudes sqrt(p(y)) and applies the reflection followed by the XOR shift.",
+      "nonvacuity": "Each pair average at k = 0 is one since the two characters are then identical. The zero-increment law also gives both walks constant position at the origin.",
+      "quantifiers": "In each dimension and order k ≤ d, a position Walsh coefficient uses all ordered character pairs whose XOR is a fixed character of weight k.",
+      "scope_and_credit": "Sections 3 and 4.2 specify the two walks. The spectral coefficients for the general family are the TrureTuring representation of those Cesàro laws.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For positive d and h ≤ d the radius is already h/d in [0,1]. The definition extends to d = 0, while the dimension limit is insensitive to the finite set d < 3.",
+      "clause": "radial-weak-convergence",
+      "conclusion": "For either set of coefficients, convergence of every radial test integral to its integral against π expresses weak convergence of that walk's radial laws.",
+      "definitions": "Walsh inversion groups the frequencies of each weight k into K_k(h) at a point of weight h and multiplies the resulting point mass by binomial(d,h). Evaluation at h/d gives the radial integral.",
+      "dependencies": "This reading uses finite Walsh inversion of the position law, shell cardinalities, and the bounded-continuous-test characterization of weak convergence.",
+      "hypotheses": "The test space consists of bounded continuous real-valued functions on the closed unit interval. The proposed limit π is a probability measure on the same interval.",
+      "nonvacuity": "The constant test gives the total probability. With the zero-increment family each radial law is the point mass at zero, which yields a concrete weak limit on the interval.",
+      "quantifiers": "The outer limit is over d at infinity. For each fixed test f, the finite sum runs over every radial shell and uses the once time-averaged law at the given dimension.",
+      "scope_and_credit": "Section 1 specifies time averaging before the dimension limit and scaling by d. Sections 3 and 4.2 define the position averages used to construct the radial laws.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The guard excludes division at ±1. The weight zero gap vanishes because ρ_0 = 1. At k = d the outside-coordinate count is zero, which leaves a single i term.",
+      "clause": "walsh-gap-formula",
+      "conclusion": "The binomial formula is the continuous minus discrete Walsh coefficient at weight k, with zero contribution from unequal eigenvalues and from shared endpoints.",
+      "definitions": "The summand uses an equal numerical eigenvalue at u and v in the interior of [−1,1]. Subtraction of the discrete kernel from the continuous kernel gives (1−ρ_k)/(2(1−ρ_u²)) on this branch.",
+      "dependencies": "The formula uses the pair multiplicities and kernels from the preceding clauses. At each fixed k the finite formula is in its range once d ≥ k.",
+      "hypotheses": "The normalized shell family guarantees that each relevant eigenvalue lies in [−1,1]. Exact equality of two eigenvalues can hold across different shell indices.",
+      "nonvacuity": "For the independent walk all positive-weight eigenvalues are zero, so equal interior eigenvalues occur and can give nonzero summands.",
+      "quantifiers": "For each d and k ≤ d the pair average sums i from 0 to d-k and j from 0 to k with the two binomial factors appearing in the frozen manuscript.",
+      "scope_and_credit": "The general scalar Δ criterion is credited to the TrureTuring preregistration and fixed theorem. The paper's §5 supplies the coincidence question and motivating examples.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The order k = 0 is automatic. For fixed positive k, only finitely many dimensions lie below k or the paper's lower cutoff, and deleting those dimensions preserves the limits.",
+      "clause": "conditional-coincidence-criterion",
+      "conclusion": "Common convergence implies every fixed-weight gap tends to zero. Under the disjunction, vanishing gaps imply that the other walk converges to the existing limit π.",
+      "definitions": "The conjunction demands convergence to π for both sequences. The criterion is convergence to zero of each finite continuous-minus-discrete Walsh gap.",
+      "dependencies": "Fixed-weight Walsh observables approximate the shifted radial moments on exchangeable laws. These moments determine a measure on the compact interval and their convergence controls weak convergence.",
+      "hypotheses": "The disjunction of the two weak-convergence propositions supplies an existing limit for either walk. It permits both cases and allows the premises to hold together.",
+      "nonvacuity": "The paper supplies examples where the simple walk satisfies coincidence and the independent walk has two different limiting laws. Both illustrate families with an existing limit.",
+      "quantifiers": "For every admissible family and every probability measure π, assume at least one of the two radial laws converges to that same π. Each positive k is held fixed before taking d to infinity.",
+      "scope_and_credit": "The §5 question is due to Ide, Konno, and Mano. The conditional Δ equivalence is the formulation registered in TrureTuring issue #34418. Joint existence without an assumed limit has an additional collision-convergence criterion in the related upstream theorem.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "5f7c512e1b06bb3ad623bfea1ce0aca1962141224d1f849c0e60108f662c64aa",
+  "repository": "lean4human/L4H-20261209-134652-173D-ide-konno-mano-2026-hypercube-walk-limit-coincidence",
+  "reviewer_operation": "site-review-l1YR76Y-j1Tw5zwPaVjFFoKNBGgocgVY1iH0gu3dc_4",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "I checked the paper's printed p. 14 final Discussion paragraph against the model in §§2–4 and the frozen README. The frozen clauses cover the arbitrary shell family, normalized Walsh spectrum, origin-started CT and DT averages, radial weak convergence, the finite Δ summand, and both directions of the conditional criterion with the same π. The full paper restates the coincidence question in §1, while its three case studies illustrate that question. The existence premise and Δ formula make explicit the conditional scope of TrureTuring issue #34418. When neither limit is assumed, the separately recorded joint-existence theorem adds fixed-order collision convergence, as illustrated by the dossier's alternating family.",
+  "source_digest": "dd95e421d1d9e5308e6bee615122c7bcfabe8153c75a86e5f4bdbe85068040dd",
+  "target_id": "proposition"
+}
