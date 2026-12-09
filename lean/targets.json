@@ -24,6 +24,30 @@
           "value": "论文的三个例子涵盖了极限相同和极限不同的情形。对任意对称壳层权重给出判据，可确定一个游走的弱极限何时也是另一个游走的弱极限。"
         }
       },
+      "review": {
+        "boundary_cases": "The source starts at d ≥ 3. Finite prefixes and dimensions d < k do not affect atTop limits for fixed k. The weight-zero gap is zero and equal endpoint eigenvalues produce zero gap without evaluating a zero denominator.",
+        "correspondence": {
+          "conclusion": "Under that premise both radial laws converge to π exactly when Δ tends to zero with dimension at every fixed positive Walsh order.",
+          "correspondence": "The Walsh pair kernels express the Cesàro averages for the paper's origin start and Szegedy coin. Walsh inversion recovers the two position laws, and grouping by Hamming distance gives their integrals against the tests in Lean.",
+          "definitions": "Section 2 supplies the binary Krawtchouk transform of the normalized shell weights. The frozen target expresses the position Cesàro limits through Walsh pair kernels and their radial pushforwards through finite test integrals.",
+          "hypotheses": "The family has nonnegative weights summing to one in every dimension. The frozen specification, following issue #34418, assumes that either walk's radial law converges weakly to the specified probability measure π.",
+          "reviewer": "site-review-l1YR76Y-j1Tw5zwPaVjFFoKNBGgocgVY1iH0gu3dc_4",
+          "scope": "The source asks about coincidence in general. This registration covers all admissible symmetric shell families given a weak limit of either walk, as specified in issue #34418. The related joint-existence theorem also requires convergence of the fixed-order collision averages.",
+          "source_statement": "The last paragraph of §5, printed page 14, asks for a necessary and sufficient condition for coincidence of the scaling limits. Section 1 and §§2–4 specify the family, laws and order of limits."
+        },
+        "dependencies": "The source models appear in §§2.1–2.2, §3 and §4.2. The general Walsh criterion is documented in issue #34418 and the fixed TrureTuring Criterion.lean. The frozen target imports Mathlib for the finite sums, measure integrals, and limits.",
+        "domains": "The two walks live on the binary d-cube, with real weights indexed by shells 0 through d. The candidate limit is a probability measure on [0,1], and the Walsh orders in the limiting criterion are fixed positive natural numbers.",
+        "evidence": {
+          "audit_sha256": "33e03ea13ad5758a588f0a7d521bd811719eca38728bba0937e57b79389b63fa",
+          "owner_pull_request": 1,
+          "proposal_sha256": "5f7c512e1b06bb3ad623bfea1ce0aca1962141224d1f849c0e60108f662c64aa"
+        },
+        "nonvacuity": "Zero increments give a common point mass at zero. The paper's simple and independent examples supply coincidence and disagreement, respectively, with weak limits present.",
+        "preparer": "site-publication-36cd03b12409d6925031270717d2cc7491e0dfed",
+        "reviewer": "site-review-l1YR76Y-j1Tw5zwPaVjFFoKNBGgocgVY1iH0gu3dc_4",
+        "source_sha256": "dd95e421d1d9e5308e6bee615122c7bcfabe8153c75a86e5f4bdbe85068040dd",
+        "target_digest": "e001729ebeac90371835c3aff0f62f95e78fe14512fae7d5501977f025bcbae6"
+      },
       "source": {
         "authors": [
           "Yusuke Ide",
@@ -36,7 +60,7 @@
         "revision": "36cd03b12409d6925031270717d2cc7491e0dfed",
         "sha256": "dd95e421d1d9e5308e6bee615122c7bcfabe8153c75a86e5f4bdbe85068040dd"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "e001729ebeac90371835c3aff0f62f95e78fe14512fae7d5501977f025bcbae6"
     }
   }
