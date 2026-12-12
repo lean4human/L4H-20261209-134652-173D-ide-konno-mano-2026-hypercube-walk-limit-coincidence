@@ -5,8 +5,6 @@ import D5.S3.Quantum.Dynamics.SymmetricHypercubeWalk.Criterion
 open Filter Finset MeasureTheory HypercubeWalsh
 open scoped BigOperators Topology
 
-set_option autoImplicit false
-
 /-! Compare the frozen shell formulas with the coefficients of the pinned walks. -/
 
 private theorem publication_krawtchouk (d h k : ℕ) :
@@ -241,7 +239,7 @@ private theorem publication_radial_integral {d : ℕ} (p : Cube d → ℝ)
         (probabilityOfMass p hp ht).toMeasure :=
     (measurable_of_finite _).aemeasurable
   change hypercubeWalkRadialIntegral d coeff f =
-    ∫ x, f x ∂((probabilityOfMass p hp ht).map hnormalizedWeight).toMeasure
+    ∫ x, f x ∂((probabilityOfMass p hp ht).map HypercubeExchangeable.normalizedWeight).toMeasure
   have hf : StronglyMeasurable (fun x : Set.Icc (0 : ℝ) 1 => f x) :=
     f.continuous.stronglyMeasurable
   rw [ProbabilityMeasure.toMeasure_map, integral_map hnormalizedWeight hf.aestronglyMeasurable]
